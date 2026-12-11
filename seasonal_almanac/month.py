@@ -103,5 +103,8 @@ nov = Month("November", "Autumn", "Late Autumn", random.randint(5,15), random.ra
 dec = Month("December", "Winter", "Early Winter", random.randint(0,10), random.randint(0,100), "Temperance")
 
 jan.display_info()
+print("\n")
 jan.star_sign()
+print("\n")
 jan.elements()
+
