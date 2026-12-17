@@ -33,14 +33,23 @@ format_dict = {"Hardback":1, "Paperback":2, "Ebook":3, "Audiobook":4}
 
 recent["Format_num"] = recent["Format"].map(format_dict)
 
+#%% Pages by format
+
+pages_by_format = recent.groupby("Format")["Number of Pages"].sum()
+
 #%%Basic summary
 bns = np.arange(1965, 2035, 5)
 
-fig, ax = plt.subplots(1,2, figsize=[6.4*1.5, 4.8])
+fig, ax = plt.subplots(2,2, figsize=[6.4*2.5, 4.8*2])
 
-ax[0].hist(recent["Original Publication Year"].dropna(), bins=bns,
+ax[0,0].hist(recent["Original Publication Year"].dropna(), bins=bns,
  color="limegreen", edgecolor="white", histtype="bar")
-ax[0].set_xlabel("Publication Year")
-ax[0].set_ylabel("# of books")
+ax[0,0].set_xlabel("Publication Year")
+ax[0,0].set_ylabel("# of books")
+
+ax[0,1].pie(recent["Format_num"].value_counts(), labels=recent["Format"].value_counts().index,
+                                                       autopct="%1.0f%%")
+
+ax[1,0].bar(pages_by_format.index, pages_by_format.values)
 
 plt.tight_layout()
